@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Запуск Discord-бота без Cloudflare</title>
+<style>
+body{font-family:Arial,sans-serif;max-width:900px;margin:40px auto;padding:0 20px;line-height:1.55;color:#18202a}h1,h2{color:#17365d}code,pre{background:#f3f5f7;border-radius:6px}code{padding:2px 5px}pre{padding:14px;overflow:auto}.warn{background:#fff2cc;border-left:5px solid #bf9000;padding:12px}.ok{background:#e2f0d9;border-left:5px solid #548235;padding:12px}li{margin:8px 0}
+</style>
+</head>
+<body>
+<h1>Discord → Google Таблица без Cloudflare Worker</h1>
+<div class="ok"><b>Что меняется:</b> Cloudflare полностью убирается. Бот подключается к Discord через Gateway и постоянно работает на Railway. Google Apps Script остаётся таким, как вы уже настроили.</div>
+<h2>1. Discord</h2>
+<ol><li>Откройте Developer Portal → ваше приложение → <b>General Information</b>.</li><li>Очистите <b>Interactions Endpoint URL</b> и сохраните.</li><li>Во вкладке <b>Installation</b> бот должен быть установлен со scopes <code>bot</code> и <code>applications.commands</code>.</li></ol>
+<h2>2. GitHub</h2>
+<ol><li>Создайте приватный репозиторий.</li><li>Распакуйте ZIP.</li><li>Нажмите <b>Add file → Upload files</b> и загрузите файлы из папки.</li><li>Не создавайте и не загружайте файл <code>.env</code>.</li></ol>
+<h2>3. Railway</h2>
+<ol><li>Войдите через GitHub.</li><li>Нажмите <b>New Project → Deploy from GitHub repo</b>.</li><li>Выберите репозиторий.</li><li>Откройте <b>Variables</b> и добавьте значения из <code>.env.example</code>.</li><li>Нажмите <b>Redeploy</b>.</li></ol>
+<h2>4. Какие переменные добавить</h2>
+<pre>DISCORD_TOKEN=...
+DISCORD_GUILD_ID=...
+DISCORD_CHANNEL_ID=...
+ALLOWED_ROLE_IDS=
+APPS_SCRIPT_URL=https://script.google.com/macros/s/.../exec
+APPS_SCRIPT_SECRET=...
+TIMEZONE=Europe/Berlin
+EMPLOYEE_SHARE=0.40
+EXPECTED_YEAR=2026
+EXPECTED_MONTH=8
+LOG_LEVEL=INFO</pre>
+<div class="warn"><b>Не показывайте токен и секрет на скриншотах.</b> Секрет, который ранее был виден, нужно заменить новым и одинаково обновить в Apps Script и Railway.</div>
+<h2>5. Проверка</h2>
+<ol><li>В Railway откройте логи.</li><li>Дождитесь строк о синхронизации трёх команд и входе бота.</li><li>В Discord выполните <code>/состояние</code>.</li><li>Выполните <code>/работа</code> два раза по 4000. В таблице должно стать 8000.</li></ol>
+<h2>6. Когда выключать компьютер</h2>
+<p>После успешной команды <code>/состояние</code>. Railway продолжит держать процесс запущенным без вашего компьютера.</p>
+<p>Более полная инструкция находится в <code>README_RU.md</code>.</p>
+</body>
+</html>
